@@ -12,7 +12,8 @@ redirects them to the custom domain, but update them when you edit those posts.
 The domain comes from the `CNAME` file at the repo root plus a DNS record at
 Directnic (`cta` → CNAME → `kevdogtx.github.io`). Don't delete, rename or edit
 either one, or every embedded CTA stops loading. Don't rename or move files in
-`ctas/` either, since each file's URL is embedded in live posts.
+`ctas/` either, since each file's URL is embedded in live posts. That's why the
+KTV AI Visibility Check CTAs keep their original `search-score-*.html` filenames.
 
 Setup has two parts, and they go in **two different places**:
 
@@ -44,7 +45,7 @@ iframe shrinks to the browser default of 300×150px inside an empty box.
 Paste this where the CTA should appear. Never put CSS inside this `<div>`.
 
 ```html
-<div class="ktv-iframe-wrapper"><iframe src="https://cta.ktvdigital.com/ctas/search-score-tool.html" loading="lazy" title="AI SearchScore: Free AI Visibility Score"></iframe></div>
+<div class="ktv-iframe-wrapper"><iframe src="https://cta.ktvdigital.com/ctas/search-score-tool.html" loading="lazy" title="KTV AI Visibility Check: Free AI Visibility Score"></iframe></div>
 ```
 
 ## Box heights (what each CTA must fit)
@@ -66,7 +67,7 @@ are the tightest.
 
 ## Slim mid-article CTA (`search-score-inline.html`)
 
-A short strip version of the AI SearchScore CTA, meant to sit about 40% of the way
+A short strip version of the KTV AI Visibility Check CTA, meant to sit about 40% of the way
 into a post. It needs a shorter box, so it adds a second class,
 `ktv-iframe-slim`, to the same wrapper. Its rules are at the bottom of
 [`shopify-custom.css`](shopify-custom.css) and only change the height and
@@ -75,7 +76,7 @@ spacing. Everything else comes from the standard box rules.
 Embed code (paste between two paragraphs, about 40% of the way down the post):
 
 ```html
-<div class="ktv-iframe-wrapper ktv-iframe-slim"><iframe src="https://cta.ktvdigital.com/ctas/search-score-inline.html" loading="lazy" title="AI SearchScore: Free AI Visibility Score"></iframe></div>
+<div class="ktv-iframe-wrapper ktv-iframe-slim"><iframe src="https://cta.ktvdigital.com/ctas/search-score-inline.html" loading="lazy" title="KTV AI Visibility Check: Free AI Visibility Score"></iframe></div>
 ```
 
 | Window width | Box height | Tallest CTA | Spare |
@@ -86,8 +87,9 @@ Embed code (paste between two paragraphs, about 40% of the way down the post):
 
 These were checked at every iframe width from 260px to 1000px. The layout sits
 side by side above 520px iframe width and stacks below it. Its link uses
-`utm_campaign=search-score-cta-inline`, so its clicks can be told apart from
-the end-of-post CTA.
+`utm_campaign=ai-visibility-cta-inline` (the end-of-post CTA uses
+`ai-visibility-cta`), so their clicks can be told apart. Before the rename they
+were `search-score-cta-inline` and `search-score-cta`.
 
 ## Troubleshooting
 
